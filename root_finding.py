@@ -14,8 +14,17 @@ def bisection_method(f, a, b, tol=1e-6):
     Raises:
         ValueError: If f(a) and f(b) have the same sign.
     """
-    if f(a) * f(b) >= 0:
-        raise ValueError("f(a) and f(b) must have opposite signs")
+    # Original error handling:
+    # if f(a) * f(b) >= 0:
+    #     raise ValueError("f(a) and f(b) must have opposite signs")
+
+    # Modified error handling:
+    fa = f(a)
+    fb = f(b)
+    if fa * fb >= 0:
+        raise ValueError(
+            f"f(a) and f(b) must have opposite signs. Got f({a}) = {fa} and f({b}) = {fb}"
+        )
 
     while (b - a) / 2 > tol:
         c = (a + b) / 2
